@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now - Pragati Photography</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENERAL STYLING --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('images/lens.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding-top: 80px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.075) !important;
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        .navbar-brand { font-weight: 700; font-size: 1.8rem; color: #ffc107 !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 500; margin-left: 15px; transition: 0.3s; }
+        .nav-link:hover { color: #ffc107 !important; }
+
+        /* --- BOOKING CARD --- */
+        .booking-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 5px;
+            height: 45px;
+        }
+        
+        label { font-weight: 600; font-size: 0.9rem; margin-top: 10px; color: #ddd; }
+
+        .btn-confirm {
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            border: none;
+            color: black;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            margin-top: 20px;
+            cursor: pointer; /* Hand icon aana chahiye */
+        }
+        .btn-confirm:hover { transform: scale(1.02); background: #ffc107; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Pragati Photo</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#meraMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="meraMenu">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="booking.html" style="color: #ffc107 !important;">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+                <div class="form-inline my-2 my-lg-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="booking-card">
+                    <h3 class="text-center font-weight-bold mb-4" style="color: #ffc107;">Book Your Shoot</h3>
+                    
+                    <div id="bookingError" class="alert alert-danger text-center font-weight-bold" style="display:none;"></div>
+
+                    <form id="bookingForm">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="clientName" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Mobile Number *</label>
+                                <input type="number" id="clientMobile" class="form-control" placeholder="10 Digit Mobile">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="clientEmail" class="form-control" placeholder="name@email.com">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Home/Alt Number</label>
+                                <input type="number" id="clientHome" class="form-control" placeholder="Optional">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Event Type *</label>
+                                <select id="eventType" class="form-control">
+                                    <option value="">Select Event...</option>
+                                    <option value="Wedding">Wedding Shoot</option>
+                                    <option value="Pre-Wedding">Pre-Wedding Shoot</option>
+                                    <option value="Baby Shower">Baby Shower</option>
+                                    <option value="Corporate">Corporate Event</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Event Date *</label>
+                                <input type="date" id="eventDate" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Event Location/Address *</label>
+                            <textarea id="eventLocation" class="form-control" rows="2" placeholder="Full address of the venue..."></textarea>
+                        </div>
+
+                        <button type="button" id="btnBookNow" class="btn btn-confirm">CONFIRM BOOKING</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" data-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center text-dark">
+                <div class="modal-body p-5">
+                    <h1 style="font-size: 4rem;">✅</h1>
+                    <h3 class="font-weight-bold text-success">Booking Confirmed!</h3>
+                    
+                    <p class="mt-3 font-weight-bold" style="font-size: 1.2rem;">
+                        Thank you, <span id="confirmName" class="text-primary"></span>
+                    </p>
+                    
+                    <p class="text-muted">
+                        We have sent details to <br> 
+                        <span id="confirmEmail" class="font-weight-bold text-dark"></span>
+                    </p>
+                    
+                    <button class="btn btn-dark mt-3 px-4" onclick="window.location.href='index.html'">Go to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/Jquery/jquery.min.js"></script> 
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            
+            // --- DEBUG CHECK (Isse pata chalega JS chal raha hai ya nahi) ---
+            console.log("Booking Page Loaded Successfully!");
+
+            // 1. SESSION CHECK (Auto-fill)
+            var storedName = localStorage.getItem("user_name");
+            var storedEmail = localStorage.getItem("user_email");
+            
+            if(storedName != null){
+                $(".form-inline").html('<button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>');
+                // Auto Fill
+                $("#clientName").val(storedName);
+                $("#clientEmail").val(storedEmail);
+            } else {
+                alert("Please Login first!");
+                window.location.href = "index.html";
+            }
+
+            // 2. DISABLE PAST DATES
+            var today = new Date().toISOString().split('T')[0];
+            $("#eventDate").attr('min', today);
+
+            // 3. BOOKING BUTTON CLICK LOGIC
+            $("#btnBookNow").click(function(){
+                // Sab values uthao
+                var name = $("#clientName").val();
+                var mobile = $("#clientMobile").val();
+                var email = $("#clientEmail").val();
+                var home = $("#clientHome").val();
+                var type = $("#eventType").val();
+                var date = $("#eventDate").val();
+                var loc = $("#eventLocation").val();
+
+                // --- VALIDATION START ---
+                
+                // A. Check Empty Fields
+                if(name == "" || mobile == "" || email == "" || type == "" || date == "" || loc == ""){
+                    $("#bookingError").text("❌ Please fill all Required (*) fields!").show();
+                    return;
+                }
+
+                // B. Check Mobile (Must be 10 digits)
+                if(mobile.length != 10){
+                    $("#bookingError").text("❌ Mobile Number must be exactly 10 digits!").show();
+                    return;
+                }
+
+                // C. Check Email (@ symbol hona chahiye)
+                if(!email.includes("@") || !email.includes(".")){
+                    $("#bookingError").text("❌ Invalid Email Address!").show();
+                    return;
+                }
+
+                // --- SUCCESS ---
+                $("#bookingError").hide(); // Error hatao
+                
+                // Popup Data Set Karo
+                $("#confirmName").text(name);
+                $("#confirmEmail").text(email);
+
+                // Modal Show Karo
+                $("#successModal").modal('show');
+            });
+
+            // 4. LOGOUT
+            $(document).on("click", "#logoutBtn", function(){
+                localStorage.clear();
+                window.location.href = "index.html";
+            });
+
+        });
+    </script>
+</body>
+</html>

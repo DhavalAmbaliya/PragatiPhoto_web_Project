@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Pragati Photography</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENERAL --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Background Image with Dark Overlay */
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('images/lens.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding-top: 80px; /* Navbar ke liye jagah */
+        }
+        
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.075) !important;
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        .navbar-brand { font-weight: 700; font-size: 1.8rem; color: #ffc107 !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 500; margin-left: 15px; transition: 0.3s; }
+        .nav-link:hover { color: #ffc107 !important; }
+
+        /* --- GALLERY IMAGES --- */
+        .gallery-img {
+        width: 100%;
+        /* height: 250px;  <-- IS LINE KO HATA DO ya comment kar do */
+        height: auto;   /* <-- Ye nayi line add karo */
+            
+        /* object-fit: cover; <-- ISE BHI HATA DO, iski zarurat nahi ab */
+    
+        border-radius: 8px;
+        transition: 0.3s;
+        cursor: pointer;
+        border: 1px solid rgba(255,255,255,0.2);
+        margin-bottom: 10px; /* Thoda gap niche bhi chahiye ab */
+        }
+        .gallery-img:hover {
+            transform: scale(1.03); /* Zoom Effect */
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3); /* Golden Glow */
+            border-color: #ffc107;
+        }
+
+        /* --- FILTERS & SEARCH --- */
+        .filter-btn { margin: 5px; border-radius: 20px; padding: 8px 20px; font-weight: 600; }
+        
+        #searchInput {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white; border-radius: 50px; padding-left: 20px;
+        }
+        #searchInput::placeholder { color: rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Pragati Photo</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#meraMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="meraMenu">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="gallery.html" style="color: #ffc107 !important;">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="packages.html">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+                
+                <div class="form-inline my-2 my-lg-0"></div> 
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <h2 class="text-center mb-4 font-weight-bold">Our Masterpieces</h2>
+
+        <div class="row mb-4">
+            <div class="col-md-8 text-center text-md-left">
+                <button class="btn btn-warning filter-btn text-dark font-weight-bold" data-filter="all">All Photos</button>
+                <button class="btn btn-outline-light filter-btn" data-filter="wedding">Wedding</button>
+                <button class="btn btn-outline-light filter-btn" data-filter="prewedding">Pre-wedding</button>
+                <button class="btn btn-outline-light filter-btn" data-filter="babyshower">BabyShower</button>
+            </div>
+            <div class="col-md-4 mt-3 mt-md-0">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search (e.g. Haldi)...">
+            </div>
+        </div>
+
+        <div class="row" id="galleryContainer">
+            </div>
+    </div>
+
+    <script src="js/Jquery/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            /// ------------------------------------------
+            // LOGIC 1: INTERNAL JSON DATA (Formatted)
+            // ------------------------------------------
+            var galleryData = [
+                { 
+                    "src": "images/wedding/wedding1.jpg", 
+                    "category": "wedding", 
+                    "title": "Bride Wedding" 
+                },
+                { 
+                    "src": "images/wedding/wedding2.jpg",  
+                    "category": "wedding",
+                    "title": "Bride wedding"
+                },
+                { 
+                    "src": "images/wedding/wedding3.jpg",  
+                    "category": "wedding",
+                    "title": "wedding Couple"
+                },
+                { 
+                    "src": "images/prewedding/prewedding1.jpg", 
+                    "category": "prewedding",  
+                    "title": "Prewedding Couple"
+                },
+                { 
+                    "src": "images/prewedding/prewedding2.jpg", 
+                    "category": "prewedding", 
+                    "title": "Prewedding Couple" 
+                },
+                { 
+                    "src": "images/prewedding/prewedding3.jpg",  
+                    "category": "prewedding",  
+                    "title": "Prewedding Couple" 
+                },
+                { 
+                    "src": "images/babyshower/babyshower1.jpg",     
+                    "category": "babyshower",  
+                    "title": "Babyshower Couple" 
+                },
+                { 
+                    "src": "images/babyshower/babyshower2.jpg",     
+                    "category": "babyshower",  
+                    "title": "Babyshower Couple" 
+                }
+            ];
+
+            // ------------------------------------------
+            // LOGIC 2: DISPLAY DATA (Loop)
+            // ------------------------------------------
+            $.each(galleryData, function(key, item){
+                var htmlCode = `
+                    <div class="col-md-4 col-sm-6 mb-4 item-box ${item.category}">
+                        <img src="${item.src}" alt="${item.title}" class="gallery-img">
+                        <h6 class="text-center mt-2">${item.title}</h6>
+                    </div>
+                `;
+                $("#galleryContainer").append(htmlCode);
+            });
+
+            // ------------------------------------------
+            // LOGIC 3: FILTER BUTTONS
+            // ------------------------------------------
+            $(".filter-btn").click(function(){
+                // Design Change (Button Active/Inactive)
+                $(".filter-btn").removeClass("btn-warning text-dark font-weight-bold").addClass("btn-outline-light");
+                $(this).removeClass("btn-outline-light").addClass("btn-warning text-dark font-weight-bold");
+
+                // Filter Logic
+                var value = $(this).attr('data-filter');
+                if(value == "all"){
+                    $('.item-box').show('1000');
+                } else {
+                    $('.item-box').not('.'+value).hide('3000');
+                    $('.item-box').filter('.'+value).show('3000');
+                }
+            });
+
+            // ------------------------------------------
+            // LOGIC 4: SEARCH BAR
+            // ------------------------------------------
+            $("#searchInput").on("keyup", function() {
+                var value = $(this).val().toLowerCase();
+                $(".item-box").filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+
+            // ------------------------------------------
+            // LOGIC 5: SESSION CHECK (Logout Only)
+            // ------------------------------------------
+            var storedName = localStorage.getItem("user_name");
+            
+            if(storedName != null){
+                // Agar login hai, to Logout button dikhao
+                $(".form-inline").html(
+                    '<button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>'
+                );
+            }
+
+            // Logout Click Action
+            $(document).on("click", "#logoutBtn", function(){
+                localStorage.clear();
+                alert("Logged out successfully!");
+                window.location.href = "index.html";
+            });
+
+        });
+    </script>
+
+</body>
+</html>

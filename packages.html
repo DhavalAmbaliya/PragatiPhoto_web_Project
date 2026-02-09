@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages - Pragati Photography</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GENERAL --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Background Image */
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('images/lens.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding-top: 80px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.075) !important;
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+        }
+        .navbar-brand { font-weight: 700; font-size: 1.8rem; color: #ffc107 !important; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-link { color: white !important; font-weight: 500; margin-left: 15px; transition: 0.3s; }
+        .nav-link:hover { color: #ffc107 !important; }
+
+        /* --- PACKAGE CARDS --- */
+        .package-card {
+            background: rgba(255, 255, 255, 0.05); /* Glass Effect */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        
+        /* Hover Effect: Upar uthega aur Gold border aayega */
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffc107;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+        }
+
+        .pkg-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .pkg-title {
+            color: #ffc107;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 1.5rem;
+        }
+
+        .pkg-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            margin: 10px 0;
+        }
+        .pkg-price small { font-size: 0.9rem; color: #ccc; font-weight: normal; }
+
+        /* Features List */
+        .pkg-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            color: #ddd;
+        }
+        .pkg-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-book {
+            background: linear-gradient(45deg, #ffc107, #ff8c00);
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: black;
+            transition: 0.3s;
+        }
+        .btn-book:hover {
+            transform: scale(1.05);
+            text-decoration: none;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Pragati Photo</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#meraMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="meraMenu">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="packages.html" style="color: #ffc107 !important;">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+                <div class="form-inline my-2 my-lg-0"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="text-center mb-5">
+            <h2 class="font-weight-bold">Choose Your Plan</h2>
+            <p class="text-muted">Best photography services at affordable rates</p>
+        </div>
+
+        <div class="row" id="packagesContainer">
+            </div>
+    </div>
+
+    <script src="js/Jquery/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+
+            // ------------------------------------------
+            // LOGIC 1: INTERNAL JSON DATA (Packages List)
+            // ------------------------------------------
+            var packagesData = [
+                {
+                    "title": "Pre-Wedding",
+                    "price": "₹25,000",
+                    "img": "images/prewedding/prewedding1.jpg", // Make sure ye image exist kare
+                    "features": ["1 Day Shoot", "15 Edited Photos", "1 Teaser Video (2 min)", "2 Locations"]
+                },
+                {
+                    "title": "Wedding Basic",
+                    "price": "₹60,000",
+                    "img": "images/wedding/wedding1.jpg",
+                    "features": ["2 Days Coverage", "Traditional Photo & Video","Full Video edit(Teaser + Highlight + Full video)" ,"All Raw Data", ]
+                },
+                {
+                    "title": "Baby Shower",
+                    "price": "₹8,000",
+                    "img": "images/babyshower/babyshower1.jpg",
+                    "features": ["4 Hours Shoot", "Soft Copies of Photos", "3 Couple Photo Edited","No Video",  ]
+                }
+            ];
+
+            // ------------------------------------------
+            // LOGIC 2: DISPLAY PACKAGES (Loop)
+            // ------------------------------------------
+            $.each(packagesData, function(key, item){
+                
+                // Features ka loop (HTML list banane ke liye)
+                var featureList = "";
+                $.each(item.features, function(index, feature){
+                    featureList += `<li>${feature}</li>`;
+                });
+
+                // HTML Card Structure
+                var htmlCode = `
+                    <div class="col-md-4 mb-4">
+                        <div class="package-card">
+                            <img src="${item.img}" class="pkg-img" alt="${item.title}">
+                            <h3 class="pkg-title">${item.title}</h3>
+                            <div class="pkg-price">${item.price} <small>/ event</small></div>
+                            
+                            <ul class="pkg-features">
+                                ${featureList}
+                            </ul>
+                            
+                            <a href="booking.html" class="btn btn-book">Book Now</a>
+                        </div>
+                    </div>
+                `;
+                
+                $("#packagesContainer").append(htmlCode);
+            });
+
+
+            // ------------------------------------------
+            // LOGIC 3: SESSION CHECK (Logout Only)
+            // ------------------------------------------
+            var storedName = localStorage.getItem("user_name");
+            
+            if(storedName != null){
+                $(".form-inline").html(
+                    '<button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>'
+                );
+            }
+
+            $(document).on("click", "#logoutBtn", function(){
+                localStorage.clear();
+                window.location.href = "index.html";
+            });
+
+        });
+    </script>
+
+</body>
+</html>
